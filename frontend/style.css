@@ -982,3 +982,122 @@ img, video, iframe {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+/* دکمه تغییر حالت روشن و تاریک */
+.theme-toggle {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--white);
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+}
+
+/* حالت روشن */
+html[data-theme="light"] body {
+    background-color: #f3f6fc;
+    color: #17263d;
+}
+
+html[data-theme="light"] .header {
+    background: rgba(245, 248, 253, 0.96);
+}
+
+html[data-theme="light"] .nav-links a,
+html[data-theme="light"] .logo,
+html[data-theme="light"] .logo strong {
+    color: #1b2b45;
+}
+
+html[data-theme="light"] .about,
+html[data-theme="light"] .workshops,
+html[data-theme="light"] .contact {
+    background: #e8eef8;
+}
+
+html[data-theme="light"] .fields,
+html[data-theme="light"] .news,
+html[data-theme="light"] .staff {
+    background: #f3f6fc;
+}
+
+html[data-theme="light"] .info-card,
+html[data-theme="light"] .workshop-card,
+html[data-theme="light"] .staff-card,
+html[data-theme="light"] .news-card {
+    background: #ffffff;
+    border-color: rgba(24, 54, 91, 0.14);
+    color: #17263d;
+}
+
+html[data-theme="light"] .info-card h3,
+html[data-theme="light"] .workshop-card h3,
+html[data-theme="light"] .staff-card h3,
+html[data-theme="light"] .news-content h3,
+html[data-theme="light"] .about-text h2,
+html[data-theme="light"] .section-heading h2,
+html[data-theme="light"] .contact-box h2 {
+    color: #17263d;
+}
+
+html[data-theme="light"] .info-card p,
+html[data-theme="light"] .workshop-card p,
+html[data-theme="light"] .news-content p,
+html[data-theme="light"] .about-text p,
+html[data-theme="light"] .section-heading p,
+html[data-theme="light"] .contact-box p {
+    color: #52647d;
+}
+
+html[data-theme="light"] .contact-box {
+    background: #ffffff;
+    border-color: rgba(24, 54, 91, 0.14);
+}
+
+html[data-theme="light"] .contact-details {
+    background: #edf2fa;
+}
+
+html[data-theme="light"] .contact-details a {
+    color: #1b4f91;
+}
+
+html[data-theme="light"] .footer {
+    background: #e2e9f4;
+}
+
+html[data-theme="light"] .footer p {
+    color: #52647d;
+}
+
+html[data-theme="light"] .theme-toggle {
+    background: #ffffff;
+    color: #17263d;
+    border-color: rgba(24, 54, 91, 0.18);
+}
+
+/* چیدمان دکمه در اندازه‌های مختلف */
+@media (max-width: 950px) {
+    .theme-toggle {
+        align-self: flex-end;
+        margin-top: -4px;
+    }
+}
+
+@media (max-width: 600px) {
+    .theme-toggle {
+        align-self: center;
+        margin-top: 0;
+    }
+}
