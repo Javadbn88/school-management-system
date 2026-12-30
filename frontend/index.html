@@ -30,6 +30,10 @@
                 <a href="#news">اخبار هنرستان</a>
                 <a href="#contact">ارتباط با ما</a>
             </nav>
+            <button class="theme-toggle" id="themeToggle" type="button"
+                    aria-label="تغییر حالت نمایش" title="تغییر حالت روشن و تاریک">
+                ☀️
+            </button>
         </div>
     </header>
 
@@ -282,6 +286,29 @@
             <p>تمامی حقوق این وب‌سایت متعلق به هنرستان است.</p>
         </div>
     </footer>
+
+
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            themeToggle.textContent = theme === "light" ? "🌙" : "☀️";
+            themeToggle.setAttribute(
+                "aria-label",
+                theme === "light" ? "فعال‌کردن حالت تاریک" : "فعال‌کردن حالت روشن"
+            );
+            localStorage.setItem("school-site-theme", theme);
+        }
+
+        const savedTheme = localStorage.getItem("school-site-theme") || "dark";
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener("click", function () {
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+            applyTheme(currentTheme === "light" ? "dark" : "light");
+        });
+    </script>
 
 </body>
 </html>
