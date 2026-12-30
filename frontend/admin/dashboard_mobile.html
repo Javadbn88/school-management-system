@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد مدیریت | هنرستان امیرکبیر</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">ا</div>
+                <div>
+                    <h2>هنرستان امیرکبیر</h2>
+                    <span>پنل مدیریت</span>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <span>＋</span>
+                    افزودن خبر
+                </a>
+                <a href="../index.html" class="menu-item">
+                    <span>⌂</span>
+                    مشاهده سایت
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <!-- فقط بازگشت به صفحه ورود؛ نشست کاربری لغو نمی‌شود -->
+                <a href="login.html" class="menu-item logout">
+                    <span>↪</span>
+                    خروج از داشبورد
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>داشبورد مدیریت</h1>
+                    <p>به پنل مدیریت هنرستان امیرکبیر خوش آمدید.</p>
+                </div>
+                <div class="admin-profile">
+                    <div class="avatar">م</div>
+                    <div>
+                        <strong>مدیر سایت</strong>
+                        <span>مدیریت هنرستان</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="news-section">
+                <div class="section-heading">
+                    <h2>افزودن خبر جدید</h2>
+                    <p>خبر جدید هنرستان را از این قسمت در سایت منتشر کنید.</p>
+                </div>
+
+                <form
+                    class="news-form"
+                    action="/api/admin/news"
+                    method="post"
+                    enctype="multipart/form-data"
+                >
+                    <div class="form-group">
+                        <label for="news-title">عنوان خبر</label>
+                        <input
+                            type="text"
+                            id="news-title"
+                            name="title"
+                            placeholder="عنوان خبر را وارد کنید..."
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="news-content">متن خبر</label>
+                        <textarea
+                            id="news-content"
+                            name="content"
+                            rows="8"
+                            placeholder="متن کامل خبر را اینجا بنویسید..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="news-image">تصویر خبر</label>
+                        <input
+                            type="file"
+                            id="news-image"
+                            name="image"
+                            accept="image/*"
+                            required
+                        >
+                        <small>تصویر موردنظر خود را از دستگاه انتخاب کنید.</small>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        انتشار خبر
+                    </button>
+                </form>
+            </section>
+
+            <footer class="footer">
+                تمامی حقوق متعلق به هنرستان امیرکبیر است.
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

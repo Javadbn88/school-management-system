@@ -1,0 +1,503 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    direction: rtl;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background: #111b2e;
+    border-left: 1px solid #26334a;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 30px;
+    border-bottom: 1px solid #26334a;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    background: #2563eb;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+}
+
+.brand h2 {
+    font-size: 15px;
+    color: white;
+}
+
+.brand span {
+    font-size: 11px;
+    color: #94a3b8;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Menu */
+.menu {
+    margin-top: 25px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    color: #aebbd0;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.menu-item span {
+    font-size: 19px;
+    width: 22px;
+    text-align: center;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #1d355b;
+    color: #60a5fa;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #26334a;
+    padding-top: 15px;
+}
+
+.logout:hover {
+    color: #f87171;
+    background: #351f2a;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+    gap: 20px;
+}
+
+.topbar h1 {
+    font-size: 23px;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    background: #263e66;
+    color: #93c5fd;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+.admin-profile strong {
+    display: block;
+    font-size: 13px;
+}
+
+.admin-profile span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* News Section */
+.news-section {
+    max-width: 850px;
+    background: #111b2e;
+    border: 1px solid #26334a;
+    border-radius: 15px;
+    padding: 28px;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    color: white;
+    margin-bottom: 9px;
+}
+
+.section-heading p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Form */
+.news-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    color: #dbeafe;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    background: #0b1528;
+    border: 1px solid #34445e;
+    border-radius: 9px;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #64748b;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 170px;
+    line-height: 2;
+}
+
+.form-group input[type="file"] {
+    cursor: pointer;
+    padding: 12px;
+}
+
+.form-group small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submit-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Footer */
+.footer {
+    margin-top: 35px;
+    padding: 20px 0;
+    border-top: 1px solid #26334a;
+    color: #64748b;
+    font-size: 11px;
+}
+
+
+
+/* Responsive improvements */
+html {
+    width: 100%;
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.dashboard,
+.main-content,
+.news-section {
+    width: 100%;
+    min-width: 0;
+}
+
+.form-group input,
+.form-group textarea {
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (max-width: 750px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .brand {
+        padding-bottom: 15px;
+    }
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 6px;
+        margin-top: 15px;
+    }
+
+    .menu-item {
+        flex: 1 1 auto;
+        justify-content: center;
+        min-width: 0;
+        margin-bottom: 0;
+        padding: 11px;
+        font-size: 11px;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .main-content {
+        padding: 20px 14px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .topbar h1 {
+        font-size: clamp(18px, 5vw, 23px);
+        line-height: 1.6;
+    }
+
+    .topbar p {
+        line-height: 1.9;
+    }
+
+    .news-section {
+        max-width: none;
+        padding: 20px 15px;
+        border-radius: 12px;
+    }
+
+    .section-heading {
+        margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+        font-size: 16px;
+    }
+
+    .section-heading p {
+        line-height: 1.9;
+    }
+
+    .news-form {
+        gap: 18px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .form-group input[type="file"] {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .form-group textarea {
+        min-height: 145px;
+    }
+
+    .submit-btn {
+        min-height: 48px;
+    }
+
+    .footer {
+        margin-top: 25px;
+        line-height: 1.9;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        padding: 13px 12px;
+    }
+
+    .brand {
+        gap: 10px;
+        padding: 0 2px 13px;
+    }
+
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        font-size: 21px;
+    }
+
+    .brand h2 {
+        font-size: 14px;
+    }
+
+    .menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+    }
+
+    .menu-item {
+        width: 100%;
+        padding: 11px 8px;
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 12px;
+    }
+
+    .sidebar-bottom .menu-item {
+        justify-content: flex-start;
+    }
+
+    .main-content {
+        padding: 17px 11px;
+    }
+
+    .admin-profile {
+        gap: 8px;
+    }
+
+    .avatar {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+    }
+
+    .news-section {
+        padding: 17px 12px;
+    }
+
+    .section-heading p,
+    .topbar p {
+        font-size: 12px;
+    }
+
+    .form-group label {
+        font-size: 12px;
+    }
+
+    .footer {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .main-content {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .news-section {
+        padding: 15px 10px;
+    }
+
+    .menu-item {
+        padding: 10px 5px;
+        font-size: 10px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 10px;
+    }
+}
