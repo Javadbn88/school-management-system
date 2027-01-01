@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import { pool } from "./db.js";
 import newsRouter from "./routes/news.routes.js";
 import { UPLOAD_DIR } from "./middleware/upload.js";
@@ -8,6 +9,13 @@ import { requireAdmin } from "./middleware/auth.js";
 const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(express.json());
+
+const allowedOrigins = (process.env.CORS_ORIGIN ?? "")
+  .split(",")
+  .map((item) => item.trim())
+  .filter(Boolean);
+
+app.use(cors({ origin: allowedOrigins }));
 
 app.use(
   "/api/news",
