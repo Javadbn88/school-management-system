@@ -3,6 +3,7 @@
     "use strict";
 
     const API_URL = "http://localhost:3000/api/news";
+    const API_ORIGIN = new URL(API_URL).origin;
     const newsGrid = document.querySelector(".news-grid");
 
     if (!newsGrid) {
@@ -47,6 +48,83 @@
         return "";
     }
 
+    // پشتیبانی از تصویر به شکل رشته، آرایه یا آبجکت
+    function extractImageValue(value) {
+        if (!value) return "";
+
+        if (typeof value === "string") {
+            return value.trim();
+        }
+
+        if (Array.isArray(value)) {
+            return value.length ? extractImageValue(value[0]) : "";
+        }
+
+        if (typeof value === "object") {
+            return getValue(value, [
+                "url",
+                "src",
+                "path",
+                "imageUrl",
+                "image_url",
+                "fileUrl",
+                "file_url",
+                "filename",
+                "fileName"
+            ]);
+        }
+
+        return "";
+    }
+
+    // تبدیل مسیر نسبی تصویر به آدرس کامل سرور بک‌اند
+    function makeImageUrl(value) {
+        const imageValue = extractImageValue(value);
+
+        if (!imageValue) return "";
+
+        // آدرس‌های کامل، data URL و blob URL
+        if (/^(https?:\/\/|data:image\/|blob:)/i.test(imageValue)) {
+            return imageValue;
+        }
+
+        try {
+            return new URL(imageValue, API_ORIGIN + "/").href;
+        } catch (error) {
+            console.error("آدرس تصویر نامعتبر است:", imageValue, error);
+            return "";
+        }
+    }
+
+    function getImageUrl(item) {
+        const fields = [
+            "image",
+            "imageUrl",
+            "image_url",
+            "photo",
+            "thumbnail",
+            "picture",
+            "cover",
+            "imagePath",
+            "image_path",
+            "photoUrl",
+            "photo_url",
+            "file"
+        ];
+
+        for (const field of fields) {
+            const value = extractImageValue(item?.[field]);
+
+            if (value) {
+                return makeImageUrl(value);
+            }
+        }
+
+        const nestedImage = extractImageValue(item?.media?.image);
+
+        return nestedImage ? makeImageUrl(nestedImage) : "";
+    }
+
     function formatDate(value) {
         if (!value) return "";
 
@@ -67,7 +145,11 @@
         const card = document.createElement("article");
         card.className = "news-card";
 
-        const title = getValue(item, ["title", "name", "headline"]);
+        const title = getValue(item, [
+            "title",
+            "name",
+            "headline"
+        ]);
 
         const description = getValue(item, [
             "description",
@@ -85,14 +167,9 @@
             "published_at"
         ]);
 
-        const imageUrl = getValue(item, [
-            "image",
-            "imageUrl",
-            "image_url",
-            "photo",
-            "thumbnail"
-        ]);
+        const imageUrl = getImageUrl(item);
 
+        // نمایش تصویر خبر
         if (imageUrl) {
             const image = document.createElement("img");
 
@@ -100,8 +177,24 @@
             image.src = imageUrl;
             image.alt = title || "تصویر خبر";
             image.loading = "lazy";
+            image.decoding = "async";
 
-            image.addEventListener("error", () => image.remove());
+            image.style.display = "block";
+            image.style.width = "110px";
+            image.style.height = "90px";
+            image.style.maxWidth = "100%";
+            image.style.objectFit = "cover";
+            image.style.borderRadius = "10px";
+            image.style.flexShrink = "0";
+
+            image.addEventListener("error", () => {
+                console.error(
+                    "تصویر خبر بارگذاری نشد:",
+                    imageUrl
+                );
+
+                image.remove();
+            });
 
             card.appendChild(image);
         }
@@ -127,6 +220,7 @@
             const paragraph = document.createElement("p");
 
             paragraph.textContent = description;
+
             content.appendChild(paragraph);
         }
 
@@ -135,6 +229,7 @@
         return card;
     }
 
+    // دریافت اخبار از بک‌اند
     async function loadNews() {
         showMessage("در حال دریافت اخبار...");
 
@@ -151,6 +246,7 @@
             }
 
             const result = await response.json();
+
             const newsList = getNewsList(result);
 
             if (newsList.length === 0) {
@@ -165,7 +261,9 @@
 
             newsList.forEach(item => {
                 if (item && typeof item === "object") {
-                    newsGrid.appendChild(createNewsCard(item));
+                    newsGrid.appendChild(
+                        createNewsCard(item)
+                    );
                 }
             });
 
