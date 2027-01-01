@@ -1,1 +1,4 @@
-
+### API Key
+```
+GET http://localhost:3000/api/news
+```
